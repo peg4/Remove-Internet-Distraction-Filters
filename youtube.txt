@@ -1,306 +1,372 @@
-! Title: Remove YouTube Distraction ( smaller list )
-! Description: Hide shorts, ads, comments, infinite scroll, and other distractions from YouTube.
-! Homepage: https://github.com/Trazer09/Remove-YouTube-Distraction
-
-
-! --------------------------------------------------
-! Video Metadata
-! --------------------------------------------------
-
-! Channel avatar
-! www.youtube.com###author-thumbnail
-
-! Channel header author
-! www.youtube.com###header-author
-
-! Video info container
-www.youtube.com###info-container
-
-! Search results metadata (views, upload date)
-www.youtube.com###metadata
-
-! Social links in description
-www.youtube.com###social-links
-
-! Description Ask AI
-www.youtube.com##.ytVideoDescriptionYouchatSectionViewModelHost
-
-! AI-generated video summary
-www.youtube.com###video-summary > .ytd-structured-description-content-renderer.style-scope
-
-! Video attributes section
-www.youtube.com##div.videoAttributesSectionViewModelHost
-
-! Metadata row (Channel name and playlist details on search results)
-! www.youtube.com##div.ytContentMetadataViewModelMetadataRow
-
-! Playlist suggestions
-www.youtube.com##ytd-item-section-renderer[is-playlist-suggestions]
-
-! Transcript in description
-www.youtube.com##ytd-video-description-transcript-section-renderer.ytd-structured-description-content-renderer.style-scope
-
-! Channel links in description
-www.youtube.com##ytd-video-description-infocards-section-renderer.ytd-structured-description-content-renderer.style-scope
-
-
-! --------------------------------------------------
-! Shorts
-! --------------------------------------------------
-
-! Shorts shelf in search
-www.youtube.com###container.ytd-search grid-shelf-view-model.ytGridShelfViewModelHost
-
-! Shorts metadata subhead
-www.youtube.com##div.shortsLockupViewModelHostOutsideMetadataSubhead.shortsLockupViewModelHostMetadataSubhead
-
-
-! --------------------------------------------------
-! Search
-! --------------------------------------------------
-
-! Search filter chips
-www.youtube.com##div.style-scope.yt-chip-cloud-renderer
-
-! Search suggestions (tablet layout)
-www.youtube.com###scroll-container > .yt-chip-cloud-renderer.style-scope
-
-! ! Hide YouTube search suggestions ( PC )
-youtube.com##.ytSearchboxComponentSuggestionsContainer
-
-! Extra search suggestions section
-! www.youtube.com##ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer.style-scope > .ytd-item-section-renderer.style-scope
-
-
-! --------------------------------------------------
-! Sidebar
-! --------------------------------------------------
-
-! Related videos sidebar
-! www.youtube.com###secondary
-
-! People also search for
- www.youtube.com##ytd-horizontal-card-list-renderer.ytd-item-section-renderer.style-scope
-
-! Shelf renderer
-www.youtube.com##div.style-scope.ytd-shelf-renderer
-
-! --------------------------------------------------
-! Sidebar - Remove Shorts
-! --------------------------------------------------
-
-! Hide Shorts shelves
-www.youtube.com###related ytd-reel-shelf-renderer
-www.youtube.com###related ytd-rich-shelf-renderer[is-shorts]
-
-! Hide new Shorts shelves
-www.youtube.com###related grid-shelf-view-model:has(a[href^="/shorts/"])
-
-! Hide individual Shorts recommendations
-www.youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):has(a[href^="/shorts/"])
-
-! Hide Shorts cards
-www.youtube.com###related ytm-shorts-lockup-view-model
-www.youtube.com###related shorts-lockup-view-model
-
-
-! --------------------------------------------------
-! Video Player
-! --------------------------------------------------
-
-! Hover preview
-www.youtube.com###video-preview
-
-! Hover overlay
-www.youtube.com###mouseover-overlay
-
-! Endscreen recommendations
-www.youtube.com##.html5-endscreen
-
-! Metadata carousel
-www.youtube.com##.ytVideoMetadataCarouselViewModelHost
-
-! Cards teaser
-www.youtube.com##.ytp-cards-teaser
-
-! Interactive cards
-www.youtube.com##.ytp-ce-element
-
-! Fullscreen grid stills
-www.youtube.com##.ytp-fullscreen-grid-stills-container
-
-! Fullscreen grid stills (legacy selector)
-www.youtube.com##div.ytp-fullscreen-grid-stills-container
-
-! Pause overlay
-www.youtube.com##div.ytp-pause-overlay
-
-! Cards button
-www.youtube.com##button.ytp-button.ytp-cards-button
-
-
-! --------------------------------------------------
-! Theater Mode ( Full Window )
-! --------------------------------------------------
-
-! Hide banner and recover space
-www.youtube.com##ytd-app[is-watch-page]:has(ytd-watch-flexy[theater]) #masthead-container
-
-! Remove top margin
-www.youtube.com##ytd-app[is-watch-page] ytd-page-manager:has(ytd-watch-flexy[theater]):style( margin-top: 0 !important; )
-
-! Expand player to viewport
-www.youtube.com##ytd-watch-flexy[theater] #full-bleed-container:style( min-height: 100vh !important; height: 100vh !important; )
-
-! Expand video to viewport
-www.youtube.com##ytd-watch-flexy[theater] video:style( top: unset !important; left: unset !important; height: 100vh !important; width: 100vw !important; object-fit: contain !important; )
-
-! Hide video when ended
-www.youtube.com##ytd-watch-flexy[theater] video[style*=" top: -"]
-
-! Hide vertical scrollbar (Firefox)
-www.youtube.com##:is(body,html):has(ytd-watch-flexy[theater]):style( scrollbar-width: none !important; )
-
-! Hide vertical scrollbar (Chromium)
-www.youtube.com##body:has(ytd-watch-flexy[theater])::-webkit-scrollbar:style( display: none !important; )
-
-
-! --------------------------------------------------
-! Header
-! --------------------------------------------------
-
-! Header actions
-www.youtube.com###end > .ytd-masthead.style-scope
-
-! YouTube logo
-! www.youtube.com###logo
-
-! Voice search button
-www.youtube.com###voice-search-button > .ytd-masthead.style-scope > yt-button-shape
-
-! Notifications button
-www.youtube.com##ytd-notification-topbar-button-renderer
-
-
-! --------------------------------------------------
-! Comments
-! --------------------------------------------------
-
-! Comment vote count
-! www.youtube.com###vote-count-middle
-
-! Creator heart button
-www.youtube.com###creator-heart-button
-
-! Completely remove comments
-! www.youtube.com###comments > .ytd-comments.style-scope
-
-
-! --------------------------------------------------
-! Other
-! --------------------------------------------------
-
-! Info panels
-www.youtube.com##ytd-info-panel-container-renderer
-
-! Disable autoplay hover previews
-www.youtube.com##ytd-thumbnail-overlay-loading-preview-renderer[is-preview-loading]
-
-! "How this was made" section
-www.youtube.com##.ytwHowThisWasMadeSectionViewModelHost
-
-
-
-
-! --------------------------------------------------
-! Homepage
-! --------------------------------------------------
-
-! Remove the entire Home feed (all recommended videos)
-! www.youtube.com##ytd-browse[page-subtype="home"]
-
-! If you keep the Home feed enabled, use the filters below
-! to make it minimal instead of removing it completely.
-
-! Hide the Home feed header
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#header
-
-! Hide infinite-scroll recommendations
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer
-
-
-! --------------------------------------------------
-! Homepage - Remove Shorts
-! --------------------------------------------------
-
-! Hide Shorts shelves
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
-
-! Hide new Shorts shelves
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(a[href^="/shorts/"])
-
-! Hide individual Shorts videos
-www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(a[href^="/shorts/"])
-
-! Hide alternative Shorts shelves
-www.youtube.com##ytd-browse[page-subtype="home"] :is(ytd-reel-shelf-renderer,grid-shelf-view-model):has(a[href^="/shorts/"])
-
-
-
-! --------------------------------------------------
-! Left Side bar to remove shorts icon
-! --------------------------------------------------
-www.youtube.com##ytd-mini-guide-renderer.ytd-app.style-scope
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Shorts"])
-
-
-
-
-! --------------------------------------------------
-! Left Side bar clean
-! --------------------------------------------------
-
-www.youtube.com##ytd-guide-section-renderer #guide-section-title:has-text(Explore)
-
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Music"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Movies & TV"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Live"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Gaming"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Podcasts"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Playables"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Memberships"])
-
-www.youtube.com##ytd-guide-collapsible-entry-renderer:has(#expander-item:has-text(Show more))
-! www.youtube.com##ytd-guide-section-renderer:has(ytd-guide-collapsible-entry-renderer)
-www.youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(/^\s*(Ещё|Еще|More)\s*$/i))
-www.youtube.com##ytd-guide-collapsible-entry-renderer #expander-item:has-text(/Ещё|Еще|Show more/i)
-www.youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(More from YouTube))
-
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Premium"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Music"])
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Kids"])
-
-www.youtube.com##ytd-guide-entry-renderer:has(>[title="Report history"])
-
-www.youtube.com###guide-links-primary
-www.youtube.com###guide-links-secondary
-www.youtube.com###copyright
-
-! YouTube Homepage - Force 5 columns
-youtube.com##ytd-rich-grid-renderer > #contents:style(display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 16px 8px !important;)
+! Title: YouTube Declutter Custom
+! Description: Clean and compact YouTube interface
+! Version: 1.0
+
+! ==================================================
+! HOMEPAGE - GRID LAYOUT
+! ==================================================
+
+youtube.com##ytd-rich-grid-renderer, html:style(--ytd-rich-grid-items-per-row: 6 !important;)
 
 youtube.com##ytd-rich-grid-row, ytd-rich-grid-row > #contents:style(display: contents !important;)
 
-youtube.com##ytd-rich-grid-renderer ytd-rich-item-renderer:style(width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important;)
+youtube.com##ytd-rich-item-renderer:remove-attr(is-in-first-column)
 
-youtube.com##ytd-rich-grid-renderer > #contents > :is(ytd-rich-section-renderer,ytd-continuation-item-renderer):style(grid-column: 1 / -1 !important;)
+! Hide home feed header
+youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#header
 
-! Sidebar - compact thumbnails
-www.youtube.com###related a:is(.yt-lockup-view-model__content-image,.ytLockupViewModelContentImage), #related ytd-thumbnail:style(width: 170px !important; flex-shrink: 0 !important;)
+! Hide infinite scrolling
+youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer
 
-! Sidebar - smaller titles
-www.youtube.com###related :is(.yt-lockup-metadata-view-model__title,.ytLockupMetadataViewModelTitle,#video-title):style(font-size: 13px !important; line-height: 16px !important;)
 
-! Sidebar - smaller margins
-www.youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):style(margin-bottom: 4px !important;)
+! ==================================================
+! SHORTS - HOMEPAGE AND SUBSCRIPTIONS
+! ==================================================
 
+youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+
+youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-section-renderer:has(a[href^="/shorts/"])
+
+youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-item-renderer:has(a[href^="/shorts/"])
+
+youtube.com##ytd-rich-item-renderer:has([overlay-style="SHORTS"])
+
+youtube.com##ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model)
+
+youtube.com##ytd-rich-section-renderer:has(.shortsLockupViewModelHost)
+
+
+! ==================================================
+! SHORTS - SEARCH
+! ==================================================
+
+youtube.com##ytd-search ytd-reel-shelf-renderer
+
+youtube.com##ytd-search grid-shelf-view-model:has(.shortsLockupViewModelHost)
+
+youtube.com##ytd-search grid-shelf-view-model:has(a[href^="/shorts/"])
+
+youtube.com##ytd-search ytd-video-renderer:has(a[href^="/shorts/"])
+
+youtube.com##ytd-search ytd-video-renderer:has([overlay-style="SHORTS"])
+
+youtube.com##ytd-search ytd-video-renderer:has(badge-shape[aria-label="Shorts"])
+
+
+! ==================================================
+! SHORTS - RELATED VIDEOS
+! ==================================================
+
+youtube.com###related ytd-reel-shelf-renderer
+
+youtube.com###related ytd-rich-shelf-renderer[is-shorts]
+
+youtube.com###related grid-shelf-view-model:has(a[href^="/shorts/"])
+
+youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):has(a[href^="/shorts/"])
+
+youtube.com###related ytm-shorts-lockup-view-model
+
+youtube.com###related shorts-lockup-view-model
+
+
+! ==================================================
+! SHORTS - CHANNELS AND DESCRIPTION
+! ==================================================
+
+youtube.com##[page-subtype="channels"] ytd-item-section-renderer:has(ytd-reel-shelf-renderer)
+
+youtube.com##[page-subtype="channels"] yt-tab-shape[tab-title="Shorts"]
+
+youtube.com##ytd-structured-description-content-renderer ytd-reel-shelf-renderer
+
+
+! ==================================================
+! DISABLE THUMBNAIL HOVER PREVIEWS
+! ==================================================
+
+youtube.com###video-preview
+
+youtube.com###video-preview-container
+
+youtube.com##ytd-video-preview
+
+youtube.com##video-preview-container
+
+youtube.com##animated-thumbnail-overlay-view-model
+
+youtube.com###thumbnail #mouseover-overlay
+
+youtube.com###thumbnail #hover-overlays
+
+youtube.com##ytd-thumbnail-overlay-loading-preview-renderer
+
+youtube.com##yt-thumbnail-hover-overlay-toggle-actions-view-model
+
+
+! ==================================================
+! MINIPLAYER
+! ==================================================
+
+! Hide manual miniplayer button
+youtube.com##.ytp-miniplayer-button
+
+! Optional visual hiding of floating miniplayer
+! youtube.com##ytd-miniplayer
+
+! Do not hide floating player by default:
+! Playback may continue in the background.
+
+
+! ==================================================
+! RELATED VIDEOS - COMPACT LAYOUT
+! ==================================================
+
+youtube.com###related a:is(.yt-lockup-view-model__content-image,.ytLockupViewModelContentImage), #related ytd-thumbnail:style(width: 120px !important; flex-shrink: 0 !important;)
+
+youtube.com###related :is(.yt-lockup-metadata-view-model__title,.ytLockupMetadataViewModelTitle,#video-title):style(font-size: 13px !important; line-height: 16px !important;)
+
+youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):style(margin-bottom: 4px !important;)
+
+youtube.com###secondary yt-related-chip-cloud-renderer
+
+youtube.com###secondary ytd-channel-renderer
+
+youtube.com###secondary #donation-shelf
+
+youtube.com###secondary ytd-tvfilm-offer-module-renderer
+
+youtube.com###secondary #offer-module
+
+! Keep ordinary related videos
+! youtube.com###secondary
+
+
+! ==================================================
+! AI FEATURES
+! ==================================================
+
+youtube.com##.ytVideoDescriptionYouchatSectionViewModelHost
+
+youtube.com##yt-button-view-model:has(.you-chat-entrypoint-button)
+
+youtube.com##yt-button-view-model:has(button[aria-label="Ask"])
+
+youtube.com###below [has-video-summary]
+
+youtube.com###expandable-metadata:has-text(AI-generated video summary)
+
+youtube.com###video-summary
+
+youtube.com##ytd-rich-section-renderer:has(yt-talk-to-recs-view-model)
+
+
+! ==================================================
+! TOP HEADER
+! ==================================================
+
+youtube.com###voice-search-button
+
+youtube.com##ytd-notification-topbar-button-renderer
+
+youtube.com###country-code
+
+youtube.com##ytd-masthead ytd-topbar-menu-button-renderer:has(a[aria-label*="Create"])
+
+youtube.com##ytd-masthead ytd-button-renderer:has(button[aria-label*="Create"])
+
+! Keep logo and profile menu
+
+
+! ==================================================
+! LEFT SIDEBAR
+! ==================================================
+
+youtube.com##ytd-guide-entry-renderer:has(a[href^="/shorts"])
+
+youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Shorts"])
+
+youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(/^(Explore|Навигатор)$/i))
+
+youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(/^(More from YouTube|Другие возможности YouTube|Ещё|Еще|More)$/i))
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Music"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Movies & TV"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Gaming"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Podcasts"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Playables"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Memberships"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Premium"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Music"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Kids"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Report history"])
+
+youtube.com###guide-links-primary
+
+youtube.com###guide-links-secondary
+
+youtube.com###copyright
+
+! Keep subscriptions and history
+! youtube.com##ytd-guide-section-renderer:has(ytd-guide-collapsible-entry-renderer)
+! youtube.com##ytd-mini-guide-renderer
+
+
+! ==================================================
+! SEARCH CLEANUP
+! ==================================================
+
+youtube.com##ytd-search yt-chip-cloud-renderer
+
+youtube.com##.ytSearchboxComponentSuggestionsContainer
+
+youtube.com##ytd-search ytd-shelf-renderer[thumbnail-style]
+
+youtube.com##ytd-search ytd-movie-renderer
+
+youtube.com##ytd-search ytd-horizontal-card-list-renderer
+
+youtube.com##ytd-search ytd-secondary-search-container-renderer:has(ytd-universal-watch-card-renderer)
+
+
+! ==================================================
+! MUSIC MIXES
+! ==================================================
+
+youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(a[href*="start_radio=1"])
+
+youtube.com###related yt-lockup-view-model:has(a[href*="start_radio=1"])
+
+
+! ==================================================
+! SURVEYS AND DISTRACTIONS
+! ==================================================
+
+youtube.com###attached-survey
+
+youtube.com##ytd-inline-survey-renderer
+
+youtube.com##ytd-rich-section-renderer:has(ytd-inline-survey-renderer)
+
+youtube.com##ytd-rich-section-renderer:has([title^="YouTube Playables"])
+
+youtube.com###big-yoodle
+
+
+! ==================================================
+! VIDEO METADATA
+! ==================================================
+
+youtube.com##ytd-video-owner-renderer #author-thumbnail
+
+youtube.com###social-links
+
+youtube.com##div.videoAttributesSectionViewModelHost
+
+youtube.com##ytd-video-description-transcript-section-renderer
+
+youtube.com##ytd-video-description-infocards-section-renderer
+
+youtube.com##.ytwHowThisWasMadeSectionViewModelHost
+
+youtube.com##ytd-info-panel-container-renderer
+
+
+! ==================================================
+! VIDEO PLAYER
+! ==================================================
+
+youtube.com##.html5-endscreen
+
+youtube.com##.ytVideoMetadataCarouselViewModelHost
+
+youtube.com##.ytp-cards-teaser
+
+youtube.com##.ytp-ce-element
+
+youtube.com##.ytp-fullscreen-grid-stills-container
+
+youtube.com##.ytp-pause-overlay
+
+youtube.com##.ytp-cards-button
+
+youtube.com##.iv-branding
+
+youtube.com##.ytp-featured-product
+
+youtube.com##ytd-watch-flexy #cinematics
+
+youtube.com##.ytp-quality-menu .ytp-menuitem:has(.ytp-premium-label)
+
+
+! ==================================================
+! VIDEO ACTION BUTTONS
+! ==================================================
+
+youtube.com###below ytd-download-button-renderer
+
+youtube.com###below yt-button-view-model:has(button[aria-label="Thanks"])
+
+youtube.com###below yt-button-view-model:has(button[aria-label="Clip"])
+
+youtube.com##ytd-video-owner-renderer > #sponsor-button
+
+youtube.com###below ytd-merch-shelf-renderer
+
+
+! ==================================================
+! CHANNEL PAGE CLEANUP
+! ==================================================
+
+youtube.com##[page-subtype="channels"] #page-header-banner
+
+youtube.com##[page-subtype="channels"] yt-attribution-view-model
+
+youtube.com##[page-subtype="channels"] ytd-item-section-renderer:has(ytd-recognition-shelf-renderer)
+
+
+! ==================================================
+! COMMENTS - KEEP ENABLED
+! ==================================================
+
+! youtube.com###comments
+! youtube.com###author-thumbnail
+! youtube.com###header-author
+! youtube.com###vote-count-middle
+youtube.com###creator-heart-button
+
+
+! ==================================================
+! WATCHED VIDEOS - KEEP ENABLED
+! ==================================================
+
+! Do not hide previously watched videos.
+! Videos with 70-100% playback progress remain visible.
+
+
+! ==================================================
+! OPTIONAL CONTENT FILTERS
+! ==================================================
+
+! Hide livestreams on homepage
+youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(.badge-shape-wiz--thumbnail-live)
+
+! Hide livestreams in related videos
+! youtube.com###related yt-lockup-view-model:has(.badge-shape-wiz--thumbnail-live)
+
+! Hide members-only videos
+youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(.badge-style-type-members-only)
+
+! Hide upcoming videos
+youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has([overlay-style="UPCOMING"])
