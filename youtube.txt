@@ -303,4 +303,3 @@ www.youtube.com###related :is(.yt-lockup-metadata-view-model__title,.ytLockupMet
 
 ! Sidebar - smaller margins
 www.youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):style(margin-bottom: 4px !important;)
-
