@@ -89,8 +89,22 @@ youtube.com###below [has-video-summary]
 youtube.com###expandable-metadata:has-text(/AI.generated video summary|Сводка видео.*ИИ/i)
 youtube.com###video-summary
 youtube.com##ytd-rich-section-renderer:has(yt-talk-to-recs-view-model)
+! --------------------------------------------------
+! Channel Home - Remove Featured Content
+! --------------------------------------------------
+
+youtube.com##:matches-path(/^\/(?:@[^/?]+|(?:channel|c|user)\/[^/?]+)(?:\/featured)?\/?(?:\?.*)?$/) ytd-browse[page-subtype="channels"] :is(ytd-section-list-renderer,ytd-rich-grid-renderer)
 !
 ! ==================================================
+! --------------------------------------------------
+! Channel - Disable Autoplay and Video Banners
+! --------------------------------------------------
+
+youtube.com##ytd-browse[page-subtype="channels"] ytd-channel-featured-content-renderer:remove()
+
+youtube.com##ytd-browse[page-subtype="channels"] ytd-channel-video-player-renderer:remove()
+
+youtube.com##ytd-browse[page-subtype="channels"] video:remove()
 ! TOP HEADER AND NORMAL LOGO
 ! ==================================================
 youtube.com###voice-search-button
