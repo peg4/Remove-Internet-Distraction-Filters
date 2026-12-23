@@ -85,6 +85,24 @@ youtube.com##.ytSearchboxComponentSuggestionsContainer
 ! Shelf renderer
 www.youtube.com##div.style-scope.ytd-shelf-renderer
 
+! --------------------------------------------------
+! Sidebar - Remove Shorts
+! --------------------------------------------------
+
+! Hide Shorts shelves
+www.youtube.com###related ytd-reel-shelf-renderer
+www.youtube.com###related ytd-rich-shelf-renderer[is-shorts]
+
+! Hide new Shorts shelves
+www.youtube.com###related grid-shelf-view-model:has(a[href^="/shorts/"])
+
+! Hide individual Shorts recommendations
+www.youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):has(a[href^="/shorts/"])
+
+! Hide Shorts cards
+www.youtube.com###related ytm-shorts-lockup-view-model
+www.youtube.com###related shorts-lockup-view-model
+
 
 ! --------------------------------------------------
 ! Video Player
@@ -210,6 +228,22 @@ www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#he
 ! Hide infinite-scroll recommendations
 www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer
 
+
+! --------------------------------------------------
+! Homepage - Remove Shorts
+! --------------------------------------------------
+
+! Hide Shorts shelves
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+
+! Hide new Shorts shelves
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(a[href^="/shorts/"])
+
+! Hide individual Shorts videos
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(a[href^="/shorts/"])
+
+! Hide alternative Shorts shelves
+www.youtube.com##ytd-browse[page-subtype="home"] :is(ytd-reel-shelf-renderer,grid-shelf-view-model):has(a[href^="/shorts/"])
 
 
 
