@@ -1,272 +1,641 @@
 ! Title: YouTube Declutter Custom
-! Description: Compact YouTube with Shorts, hover previews and distractions removed
-! Version: 1.1
-! Sources: original Remove YouTube Distraction smaller list, user customizations,
-! https://gist.github.com/tadwohlrapp/722bbe97cb20bb34da8df73675415cae
-! https://github.com/Linuxuser67/Youtube-declutter
-!
-! Keep comments, ordinary recommendations, subscriptions and history.
-! No exclusion based on watched percentage, age, views, like ratio or duration.
-! Default grid: six videos per row. Do not enable the alternative grid simultaneously.
-!
+! Description: Clean and compact YouTube interface
+! Version: 1.0
+
+! ============================
+! YouTube Top Nav Bar
+! ============================
+
+! always show normal YouTube logo, never that distracting doodleyoodle
+www.youtube.com##ytd-topbar-logo-renderer > a > ytd-yoodle-renderer
+www.youtube.com##ytd-topbar-logo-renderer > a > div:remove-attr(hidden)
+
+! hide "Search with your voice" button (YouTube users have no voice)
+www.youtube.com###masthead #center #voice-search-button
+
+! hide "+Create" button
+www.youtube.com###masthead #end #buttons > ytd-button-renderer
+
+! rather experimental: fix weird height issue with top navigation bar after page-navigation + remove annoying frosted glass background effect
+www.youtube.com#$##frosted-glass.with-chipbar.ytd-app {background: var(--yt-spec-base-background)!important;height: var(--ytd-toolbar-height)!important;}
+www.youtube.com#$#ytd-feed-filter-chip-bar-renderer[frosted-glass-mode=with-chipbar] #chips-wrapper.ytd-feed-filter-chip-bar-renderer, ytd-masthead[frosted-glass-mode=without-chipbar] #background.ytd-masthead {background: var(--yt-spec-base-background)!important;}
+
 ! ==================================================
-! HOMEPAGE AND SUBSCRIPTIONS - GRID
+! HOMEPAGE - GRID LAYOUT
 ! ==================================================
+
 youtube.com##ytd-rich-grid-renderer, html:style(--ytd-rich-grid-items-per-row: 6 !important;)
+
 youtube.com##ytd-rich-grid-row, ytd-rich-grid-row > #contents:style(display: contents !important;)
-youtube.com##ytd-rich-item-renderer[rendered-from-rich-grid]:remove-attr(is-in-first-column)
+
+youtube.com##ytd-rich-item-renderer:remove-attr(is-in-first-column)
+
+! Hide home feed header
 youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > div#header
+
+! Hide infinite scrolling
 youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer
-!
-! Alternative responsive grid, disabled to preserve six columns (remove fixed grid above first).
-! youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-grid-renderer:matches-media((max-width: 1499px)):style(--ytd-rich-grid-items-per-row: 3 !important;)
-! youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-grid-renderer:matches-media((min-width: 1500px) and (max-width: 1999px)):style(--ytd-rich-grid-items-per-row: 4 !important;)
-! youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-grid-renderer:matches-media((min-width: 2000px) and (max-width: 2499px)):style(--ytd-rich-grid-items-per-row: 5 !important;)
-! youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-grid-renderer:matches-media((min-width: 2500px)):style(--ytd-rich-grid-items-per-row: 6 !important;)
-!
+
+
 ! ==================================================
-! SHORTS - HOMEPAGE, SUBSCRIPTIONS, SEARCH, SIDEBAR
+! SHORTS - HOMEPAGE AND SUBSCRIPTIONS
 ! ==================================================
+
 youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+
 youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-section-renderer:has(a[href^="/shorts/"])
+
 youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-item-renderer:has(a[href^="/shorts/"])
+
 youtube.com##ytd-rich-item-renderer:has([overlay-style="SHORTS"])
+
 youtube.com##ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model)
+
 youtube.com##ytd-rich-section-renderer:has(.shortsLockupViewModelHost)
+
+
+! ============================
+! YouTube Subscriptions Page
+! ============================
+
+! hide disruptive sections like "Shorts" on Subscriptions Page
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-section-renderer:has(#dismissible)
+
+! hide upcoming videos on Subscriptions Page
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"])
+
+! hide "Members only" videos on Subscriptions Page
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-item-renderer:has(.badge-style-type-members-only)
+
+! hide "Premium" videos on Subscriptions Page
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-item-renderer:has(.badge[aria-label="Premium"])
+
+! hide videos I already watched in full (>=70%) on Subscriptions Page
+! www.youtube.com##[page-subtype="subscriptions"] ytd-rich-item-renderer:has(:is(#progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment):matches-attr(style="/width: ([789][0-9]|100)%/"))
+
+! hide all recorded live streams turned into videos ("Streamed 8 hours ago" etc.) on Subscriptions Page
+! www.youtube.com##[page-subtype="subscriptions"] ytd-rich-item-renderer:has(:is(.inline-metadata-item.ytd-video-meta-block, yt-lockup-view-model yt-content-metadata-view-model span):has-text(/^Streamed/))
+
+! remove badges like "Fundraiser" from videos on Subscriptions Page
+! (using :remove() here because of clashes with thumbnail-rating-bar)
+www.youtube.com##[page-subtype="subscriptions"] yt-lockup-view-model yt-content-metadata-view-model > div:nth-child(3):remove()
+
+! set responsive grid layout on Subscriptions Page and fix item margins
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-grid-renderer.ytd-two-column-browse-results-renderer:matches-media((max-width: 1500px)):style(--ytd-rich-grid-items-per-row: 3 !important;)
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-grid-renderer.ytd-two-column-browse-results-renderer:matches-media((min-width: 1500px) and (max-width: 2000px)):style(--ytd-rich-grid-items-per-row: 4 !important;)
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-grid-renderer.ytd-two-column-browse-results-renderer:matches-media((min-width: 2000px) and (max-width: 2500px)):style(--ytd-rich-grid-items-per-row: 5 !important;)
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-grid-renderer.ytd-two-column-browse-results-renderer:matches-media((min-width: 2500px)):style(--ytd-rich-grid-items-per-row: 6 !important;)
+www.youtube.com##[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer[rendered-from-rich-grid]:remove-attr(is-in-first-column)
+
+! ==================================================
+! SHORTS - SEARCH
+! ==================================================
+
 youtube.com##ytd-search ytd-reel-shelf-renderer
+
 youtube.com##ytd-search grid-shelf-view-model:has(.shortsLockupViewModelHost)
+
 youtube.com##ytd-search grid-shelf-view-model:has(a[href^="/shorts/"])
+
 youtube.com##ytd-search ytd-video-renderer:has(a[href^="/shorts/"])
+
 youtube.com##ytd-search ytd-video-renderer:has([overlay-style="SHORTS"])
+
 youtube.com##ytd-search ytd-video-renderer:has(badge-shape[aria-label="Shorts"])
+
+! ============================
+! YouTube Search Results
+! ============================
+
+! hide garbage videos (less than 80% like ratio) in Search Results
+! (used in conjunction with with https://github.com/elliotwaite/thumbnail-rating-bar-for-youtube)
+! www.youtube.com##ytd-search ytd-video-renderer:has(.ytrb-percentage:has-text(/^(?:[0-9]|[1-7][0-9])(\.[0-9]{1,2})?%$/))
+
+! hide shorts (disguised as regular videos) in Search Results
+www.youtube.com##ytd-search ytd-video-renderer:has(badge-shape[aria-label="Shorts"])
+
+! hide shorts shelf in Search Results
+www.youtube.com##ytd-search ytd-reel-shelf-renderer
+www.youtube.com##ytd-search grid-shelf-view-model:has(.shortsLockupViewModelHost)
+
+! hide fluff ("People also watched", "For you", "Previously watched" etc.) in Search Results
+www.youtube.com##ytd-search ytd-shelf-renderer[thumbnail-style]
+www.youtube.com##ytd-search #contents > ytd-horizontal-card-list-renderer
+
+! hide videos I already watched in full (>=70%) in Search Results
+! www.youtube.com##ytd-search ytd-video-renderer:has(:is(#progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment):matches-attr(style="/width: ([789][0-9]|100)%/"))
+
+! hide movies you can rent or "buy" in Search Results
+www.youtube.com##ytd-search ytd-movie-renderer
+
+! hide right sidebar with ads for streaming services in Search Results
+www.youtube.com##ytd-search ytd-secondary-search-container-renderer:has(ytd-universal-watch-card-renderer)
+
+! ==================================================
+! SHORTS - RELATED VIDEOS
+! ==================================================
+
 youtube.com###related ytd-reel-shelf-renderer
+
 youtube.com###related ytd-rich-shelf-renderer[is-shorts]
+
 youtube.com###related grid-shelf-view-model:has(a[href^="/shorts/"])
-youtube.com###related grid-shelf-view-model:has(.shortsLockupViewModelHost)
+
 youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):has(a[href^="/shorts/"])
-youtube.com###related :is(ytm-shorts-lockup-view-model,shorts-lockup-view-model)
+
+youtube.com###related ytm-shorts-lockup-view-model
+
+youtube.com###related shorts-lockup-view-model
+
+
+! ==================================================
+! SHORTS - CHANNELS AND DESCRIPTION
+! ==================================================
+
 youtube.com##[page-subtype="channels"] ytd-item-section-renderer:has(ytd-reel-shelf-renderer)
-youtube.com##[page-subtype="channels"] yt-tab-shape:is([tab-title="Shorts"],[tab-title="Короткие видео"])
-youtube.com##[page-subtype="channels"] :is(ytd-grid-video-renderer,ytd-rich-item-renderer):has(a[href^="/shorts/"])
+
+youtube.com##[page-subtype="channels"] yt-tab-shape[tab-title="Shorts"]
+
 youtube.com##ytd-structured-description-content-renderer ytd-reel-shelf-renderer
-!
+
+
+! ============================
+! YouTube Channel Page
+! ============================
+
+! Channel Page: Header & Tabs Menu
+
+! hide big top banner on channel header
+www.youtube.com##[page-subtype="channels"] #page-header-banner
+
+! hide links ("example.com and 3 more links") on channel header
+www.youtube.com##[page-subtype="channels"] yt-attribution-view-model
+
+! hide "Join" button on channel header
+www.youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action:has(button-view-model:has-text(/^Join/))
+
+! hide "Subscribe +" button on channel header
+www.youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action:has(yt-subscribe-plus-button-view-model)
+www.youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction:has(>yt-subscribe-plus-button-view-model)
+
+! fix existing "Subscribed" button (restore deleted button text)
+www.youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model yt-subscribe-button-view-model.yt-subscribe-button-view-model-wiz:style(width:auto !important;)
+www.youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model button.yt-spec-button-shape-next--icon-leading-trailing-no-text .yt-spec-button-shape-next__secondary-icon::before:style(display: block; content: "Subscribed"; margin-right: 6px;)
+www.youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model button.yt-spec-button-shape-next--icon-leading-trailing-no-text .yt-spec-button-shape-next__secondary-icon:style(display: flex; align-items: center; width: inherit;)
+
+! hide "Shorts" tab in tab-menu on channel page
+www.youtube.com##[page-subtype="channels"] yt-tab-group-shape yt-tab-shape[tab-title="Shorts"]
+
+! hide "Live" tab in tab-menu on channel page
+# www.youtube.com##[page-subtype="channels"] yt-tab-group-shape yt-tab-shape[tab-title="Live"]
+
+! hide "Posts" tab in tab-menu on channel page
+www.youtube.com##[page-subtype="channels"] yt-tab-group-shape yt-tab-shape[tab-title="Posts"]
+
+! hide "Store" tab in tab-menu on channel page
+www.youtube.com##[page-subtype="channels"] yt-tab-group-shape yt-tab-shape[tab-title="Store"]
+
+! quick CSS fix for that little bar below the tab-menu when some tabs are hidden
+www.youtube.com##[page-subtype="channels"] yt-tab-group-shape .yt-tab-group-shape-wiz__slider
+www.youtube.com##[page-subtype="channels"] yt-tab-group-shape .yt-tab-shape-wiz__tab-bar--tab-bar-selected:style(height: 2px !important;background-color: var(--yt-spec-text-primary) !important;)
+
+! Channel Page: Page Content
+
+! hide "Shorts" section on channel home page
+www.youtube.com##[page-subtype="channels"] ytd-section-list-renderer > #contents > ytd-item-section-renderer:has(ytd-reel-shelf-renderer) 
+
+! hide "Our Members" section on channel home page
+www.youtube.com##[page-subtype="channels"] ytd-section-list-renderer > #contents > ytd-item-section-renderer:has(ytd-recognition-shelf-renderer)
+
+! hide "For You" section on channel home page
+# www.youtube.com##[page-subtype="channels"] ytd-section-list-renderer > #contents > ytd-item-section-renderer:has(h2:has-text(/For You/)) 
+
+! hide videos I already watched in full (>=70%) on channel home page
+! www.youtube.com##[page-subtype="channels"] ytd-grid-video-renderer:has(:is(#progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment):matches-attr(style="/width: ([789][0-9]|100)%/"))
+
+! hide videos I already watched in full (>=70%) on channel videos page
+! www.youtube.com##[page-subtype="channels"] ytd-rich-item-renderer:has(:is(#progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment):matches-attr(style="/width: ([789][0-9]|100)%/"))
+
+! hide "Premium" videos on channel videos page
+www.youtube.com##[page-subtype="channels"] ytd-rich-item-renderer:has(.badge[aria-label="Premium"])
+
+! hide "Members only" videos on channel videos page
+www.youtube.com##[page-subtype="channels"] ytd-rich-item-renderer:has(.badge-style-type-members-only)
+
+
 ! ==================================================
-! THUMBNAIL HOVER PREVIEWS AND MINI PLAYER
+! DISABLE THUMBNAIL HOVER PREVIEWS
 ! ==================================================
-! Also disable Inline playback / Video previews in YouTube account playback settings.
+
 youtube.com###video-preview
+
 youtube.com###video-preview-container
+
 youtube.com##ytd-video-preview
+
 youtube.com##video-preview-container
+
 youtube.com##animated-thumbnail-overlay-view-model
+
 youtube.com###thumbnail #mouseover-overlay
+
 youtube.com###thumbnail #hover-overlays
+
 youtube.com##ytd-thumbnail-overlay-loading-preview-renderer
+
 youtube.com##yt-thumbnail-hover-overlay-toggle-actions-view-model
+
+
+! ==================================================
+! MINIPLAYER
+! ==================================================
+
+! Hide manual miniplayer button
 youtube.com##.ytp-miniplayer-button
-! Visually hiding the floating player can leave sound playing.
+
+! Optional visual hiding of floating miniplayer
 ! youtube.com##ytd-miniplayer
-!
+
+! Do not hide floating player by default:
+! Playback may continue in the background.
+
+
 ! ==================================================
 ! RELATED VIDEOS - COMPACT LAYOUT
 ! ==================================================
+
 youtube.com###related a:is(.yt-lockup-view-model__content-image,.ytLockupViewModelContentImage), #related ytd-thumbnail:style(width: 120px !important; flex-shrink: 0 !important;)
+
 youtube.com###related :is(.yt-lockup-metadata-view-model__title,.ytLockupMetadataViewModelTitle,#video-title):style(font-size: 13px !important; line-height: 16px !important;)
+
 youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):style(margin-bottom: 4px !important;)
+
 youtube.com###secondary yt-related-chip-cloud-renderer
+
 youtube.com###secondary ytd-channel-renderer
+
 youtube.com###secondary #donation-shelf
+
 youtube.com###secondary ytd-tvfilm-offer-module-renderer
+
 youtube.com###secondary #offer-module
-!
+
+! Keep ordinary related videos
+! youtube.com###secondary
+
+
 ! ==================================================
 ! AI FEATURES
 ! ==================================================
+
 youtube.com##.ytVideoDescriptionYouchatSectionViewModelHost
+
 youtube.com##yt-button-view-model:has(.you-chat-entrypoint-button)
-youtube.com##yt-button-view-model:has(button:is([aria-label="Ask"],[aria-label="Спросить"]))
+
+youtube.com##yt-button-view-model:has(button[aria-label="Ask"])
+
 youtube.com###below [has-video-summary]
-youtube.com###expandable-metadata:has-text(/AI.generated video summary|Сводка видео.*ИИ/i)
+
+youtube.com###expandable-metadata:has-text(AI-generated video summary)
+
 youtube.com###video-summary
+
 youtube.com##ytd-rich-section-renderer:has(yt-talk-to-recs-view-model)
-! --------------------------------------------------
-! Channel Home - Remove Featured Content
-! --------------------------------------------------
 
-youtube.com##:matches-path(/^\/(?:@[^/?]+|(?:channel|c|user)\/[^/?]+)(?:\/featured)?\/?(?:\?.*)?$/) ytd-browse[page-subtype="channels"] :is(ytd-section-list-renderer,ytd-rich-grid-renderer)
-!
+
 ! ==================================================
-! --------------------------------------------------
-! Channel - Disable Autoplay and Video Banners
-! --------------------------------------------------
-
-youtube.com##ytd-browse[page-subtype="channels"] ytd-channel-featured-content-renderer:remove()
-
-youtube.com##ytd-browse[page-subtype="channels"] ytd-channel-video-player-renderer:remove()
-
-youtube.com##ytd-browse[page-subtype="channels"] video:remove()
-! TOP HEADER AND NORMAL LOGO
+! TOP HEADER
 ! ==================================================
+
 youtube.com###voice-search-button
+
 youtube.com##ytd-notification-topbar-button-renderer
+
 youtube.com###country-code
-youtube.com##ytd-masthead ytd-topbar-menu-button-renderer:has(a:is([aria-label*="Create"],[aria-label*="Создать"]))
-youtube.com##ytd-masthead ytd-button-renderer:has(button:is([aria-label*="Create"],[aria-label*="Создать"]))
-youtube.com##ytd-topbar-logo-renderer ytd-yoodle-renderer
-youtube.com##ytd-topbar-logo-renderer > a > div:remove-attr(hidden)
-! Remove frosted effect and restore the toolbar height when a chip bar is present.
-youtube.com###frosted-glass.with-chipbar.ytd-app:style(background: var(--yt-spec-base-background) !important; height: var(--ytd-toolbar-height) !important; backdrop-filter: none !important;)
-youtube.com##ytd-feed-filter-chip-bar-renderer[frosted-glass-mode="with-chipbar"] #chips-wrapper, ytd-masthead[frosted-glass-mode="without-chipbar"] #background:style(background: var(--yt-spec-base-background) !important; backdrop-filter: none !important;)
-!
+
+youtube.com##ytd-masthead ytd-topbar-menu-button-renderer:has(a[aria-label*="Create"])
+
+youtube.com##ytd-masthead ytd-button-renderer:has(button[aria-label*="Create"])
+
+! Keep logo and profile menu
+
+
 ! ==================================================
-! LEFT SIDEBAR - KEEP SUBSCRIPTIONS AND HISTORY
+! LEFT SIDEBAR
 ! ==================================================
+
 youtube.com##ytd-guide-entry-renderer:has(a[href^="/shorts"])
-youtube.com##ytd-mini-guide-entry-renderer:is([aria-label="Shorts"],[aria-label="Короткие видео"])
+
+youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+
 youtube.com##ytd-guide-entry-renderer:has(>[title="Shorts"])
-youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(/^\s*(Explore|Навигатор)\s*$/i))
-youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(/^\s*(More from YouTube|Другие возможности YouTube|Ещё|Еще|More)\s*$/i))
-youtube.com##ytd-guide-entry-renderer:has(>:is([title="Music"],[title="Movies & TV"],[title="Gaming"],[title="Podcasts"],[title="Playables"],[title="Memberships"],[title="YouTube Premium"],[title="YouTube Music"],[title="YouTube Kids"],[title="Report history"]))
+
+youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(/^(Explore|Навигатор)$/i))
+
+youtube.com##ytd-guide-section-renderer:has(#guide-section-title:has-text(/^(More from YouTube|Другие возможности YouTube|Ещё|Еще|More)$/i))
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Music"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Movies & TV"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Gaming"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Podcasts"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Playables"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Memberships"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Premium"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Music"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="YouTube Kids"])
+
+youtube.com##ytd-guide-entry-renderer:has(>[title="Report history"])
+
 youtube.com###guide-links-primary
+
 youtube.com###guide-links-secondary
+
 youtube.com###copyright
-!
+
+! Keep subscriptions and history
+! youtube.com##ytd-guide-section-renderer:has(ytd-guide-collapsible-entry-renderer)
+! youtube.com##ytd-mini-guide-renderer
+
+
 ! ==================================================
 ! SEARCH CLEANUP
 ! ==================================================
+
 youtube.com##ytd-search yt-chip-cloud-renderer
+
 youtube.com##.ytSearchboxComponentSuggestionsContainer
+
 youtube.com##ytd-search ytd-shelf-renderer[thumbnail-style]
+
 youtube.com##ytd-search ytd-movie-renderer
+
 youtube.com##ytd-search ytd-horizontal-card-list-renderer
+
 youtube.com##ytd-search ytd-secondary-search-container-renderer:has(ytd-universal-watch-card-renderer)
-!
+
+
 ! ==================================================
-! MUSIC MIXES AND PLAYLISTS
+! MUSIC MIXES
 ! ==================================================
+
 youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(a[href*="start_radio=1"])
-youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(yt-collections-stack)
+
 youtube.com###related yt-lockup-view-model:has(a[href*="start_radio=1"])
-youtube.com###related yt-lockup-view-model:has(yt-content-metadata-view-model:has-text(/^(Playlist|Плейлист)/i))
-youtube.com###related ytd-compact-playlist-renderer
-!
+
+
 ! ==================================================
-! SURVEYS, NEWS SHELVES AND OTHER DISTRACTIONS
+! SURVEYS AND DISTRACTIONS
 ! ==================================================
+
 youtube.com###attached-survey
+
 youtube.com##ytd-inline-survey-renderer
+
 youtube.com##ytd-rich-section-renderer:has(ytd-inline-survey-renderer)
+
 youtube.com##ytd-rich-section-renderer:has([title^="YouTube Playables"])
+
 youtube.com###big-yoodle
-! Rich sections only, not regular video cards.
-youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-section-renderer:has(#dismissible)
-!
-! ==================================================
-! CONTENT FILTERS - LIVE STREAMS AND PAID CONTENT
-! ==================================================
-! Hide live streams in home and related suggestions, including small streams.
-youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(:is(.badge[aria-label="LIVE"],.badge-shape-wiz--thumbnail-live,.ytBadgeShapeThumbnailLive,[overlay-style="LIVE"]))
-youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(yt-content-metadata-view-model span:has-text(/^\d{1,2}\s+(watching|смотр(ят|ит))/i))
-youtube.com###related :is(yt-lockup-view-model,ytd-compact-video-renderer):has(:is(.badge-shape-wiz--thumbnail-live,.ytBadgeShapeThumbnailLive,[overlay-style="LIVE"]))
-! Hide stream recordings in home and subscription feeds.
-youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-item-renderer:has(:is(.inline-metadata-item.ytd-video-meta-block,yt-content-metadata-view-model span):has-text(/^(Streamed|Трансляция|Трансляция завершилась|Стрим)/i))
-! Members-only and Premium in feeds and channel pages.
-youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"],[page-subtype="channels"]) :is(ytd-rich-item-renderer,ytd-grid-video-renderer):has(:is(.badge-style-type-members-only,.badge[aria-label="Premium"],badge-shape[aria-label="Premium"]))
-youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(:is(.badge[aria-label="Pay to watch"],badge-shape[aria-label="Pay to watch"]))
-youtube.com###related yt-lockup-view-model:has(.badge-shape-wiz--commerce)
-! Upcoming videos (home and subscriptions).
-youtube.com##:is([page-subtype="home"],[page-subtype="subscriptions"]) ytd-rich-item-renderer:has([overlay-style="UPCOMING"])
-!
+
+
 ! ==================================================
 ! VIDEO METADATA
 ! ==================================================
+
 youtube.com##ytd-video-owner-renderer #author-thumbnail
+
 youtube.com###social-links
+
 youtube.com##div.videoAttributesSectionViewModelHost
+
 youtube.com##ytd-video-description-transcript-section-renderer
+
 youtube.com##ytd-video-description-infocards-section-renderer
+
 youtube.com##.ytwHowThisWasMadeSectionViewModelHost
+
 youtube.com##ytd-info-panel-container-renderer
-!
+
+
 ! ==================================================
-! PLAYER
+! VIDEO PLAYER
 ! ==================================================
+
 youtube.com##.html5-endscreen
+
 youtube.com##.ytVideoMetadataCarouselViewModelHost
+
 youtube.com##.ytp-cards-teaser
+
 youtube.com##.ytp-ce-element
+
 youtube.com##.ytp-fullscreen-grid-stills-container
+
 youtube.com##.ytp-pause-overlay
+
 youtube.com##.ytp-cards-button
+
 youtube.com##.iv-branding
+
 youtube.com##.ytp-featured-product
+
 youtube.com##ytd-watch-flexy #cinematics
+
 youtube.com##.ytp-quality-menu .ytp-menuitem:has(.ytp-premium-label)
-youtube.com##[deprecate-fullerscreen-ui]:remove-attr(deprecate-fullerscreen-ui)
-!
-! Auto-confirm general content warning when supported (requires trusted filters).
-! This rule automatically confirms the general warning when the filter is trusted.
-youtube.com##+js(trusted-click-element, div[id^="player-container"] + #error-screen #info:has(#reason) button[aria-label*="proceed"])
-!
+
+
+! Video Page: Title and Description
+
+! prevent stats (such as likes and views) from live-updating
+! example: https://www.reddit.com/r/youtube/comments/15c7ndi/youtube_has_added_live_updating_view_counts/
+||youtube.com/youtubei/v1/updated_metadata
+
+! hide "smartimation" animations
+! example: https://www.reddit.com/r/youtube/comments/15ri8fp/the_subscribe_button_now_plays_an_animation_when/
+www.youtube.com##yt-smartimation > :not(.smartimation__content, .ytSmartImationsContent)
+www.youtube.com##yt-animated-action > :not(.animated-action__content-with-background, .ytAnimatedActionContentWithBackground)
+www.youtube.com##:is(.smartimation__content, .ytSmartImationsContent, .animated-action__content-with-background, .ytAnimatedActionContentWithBackground) > :has(> lottie-component)
+
+! disable live reaction overlays
+! example: https://www.reddit.com/r/youtube/comments/13886xr/how_can_i_disable_the_new_live_emoji_reactions/
+www.youtube.com##yt-reaction-control-panel-view-model, yt-reaction-control-panel-overlay-view-model
+
+! hide "Purchase" button below video
+www.youtube.com##ytd-video-owner-renderer > #purchase-button
+
+! hide "Join" button below video
+www.youtube.com##ytd-video-owner-renderer > #sponsor-button
+
+! fix existing "Subscribed" button (restore deleted button text)
+www.youtube.com#$#ytd-subscribe-button-renderer[subscribe-button-invisible][style^="width"],ytd-subscribe-button-renderer[subscribe-button-invisible] yt-subscribe-button-view-model[style^="width"] { width: auto!important; }
+www.youtube.com#$#ytd-subscribe-button-renderer[subscribe-button-invisible] button.yt-spec-button-shape-next--icon-leading-trailing-no-text .yt-spec-button-shape-next__secondary-icon::before {display: block; content: "Subscribed"; margin-right: 6px;}
+www.youtube.com#$#ytd-subscribe-button-renderer[subscribe-button-invisible] button.yt-spec-button-shape-next--icon-leading-trailing-no-text .yt-spec-button-shape-next__secondary-icon {display: flex; align-items: center; width: inherit;}
+
+! hide "Download" button (just an ad for premium) below video
+www.youtube.com###below ytd-download-button-renderer
+www.youtube.com##ytd-menu-popup-renderer ytd-menu-service-item-download-renderer
+
+! hide "Thanks" button below video
+www.youtube.com###below yt-button-view-model:has(button[aria-label="Thanks"])
+www.youtube.com##ytd-menu-popup-renderer ytd-menu-service-item-renderer:has(yt-formatted-string:has-text(/^Thanks/))
+
+! hide "Clip" button below video
+www.youtube.com###below yt-button-view-model:has(button[aria-label="Clip"])
+www.youtube.com##ytd-menu-popup-renderer ytd-menu-service-item-renderer:has(yt-formatted-string:has-text(/^Clip/))
+
+! hide fundraiser badge below video title
+www.youtube.com###below ytd-badge-supported-renderer
+
+! hide that light blue "Clarify box" below video player, above video title
+www.youtube.com###below > #clarify-box
+
+! hide that "... is a public broadcast service" box between video and description
+www.youtube.com###below #middle-row:has(ytd-info-panel-content-renderer)
+
+! hide merch shelf in description
+www.youtube.com###below ytd-structured-description-content-renderer #merch-shelf
+
+! hide "Chapters" in description
+www.youtube.com###below ytd-structured-description-content-renderer #items ytd-horizontal-card-list-renderer[modern-chapters]
+
+! hide "Shorts remixing this video" in description
+www.youtube.com###below ytd-structured-description-content-renderer #items ytd-reel-shelf-renderer
+
+! hide "Music" in description
+www.youtube.com###below ytd-structured-description-content-renderer #items ytd-horizontal-card-list-renderer[has-video-attribute-view-models]
+
+! hide "Transcription" in description
+www.youtube.com###below ytd-structured-description-content-renderer #items ytd-video-description-transcript-section-renderer
+
+! hide that creator infobox with links at the end of the description box
+www.youtube.com###below ytd-structured-description-content-renderer #items ytd-video-description-infocards-section-renderer
+
+! hide "Live Chat Replay" box which sometimes appears next to the description
+www.youtube.com###below #teaser-carousel
+
+! hide merch shelf below description
+www.youtube.com###below ytd-merch-shelf-renderer
+
+! hide shitty AI summary nobody ever asked for below description
+www.youtube.com###below [has-video-summary]
+
+! hide all "Age-restricted video" notices below description, above comment section (https://support.google.com/youtube/answer/2802167)
+www.youtube.com##ytd-metadata-row-container-renderer > #always-shown > ytd-metadata-row-renderer:has(a[href*="community_guidelines"],a[href*="age_restrictions"])
+
+! hide all "Rating" notices below video description, above comment section (https://support.google.com/youtube/answer/146397)
+www.youtube.com##ytd-metadata-row-container-renderer > #always-shown > ytd-metadata-row-renderer:has(a[href*="answer/146397"])
+
+! hide that fucking "Experiencing interruptions?" toast message because of AdBlock
+www.youtube.com##tp-yt-paper-toast#toast:has(yt-button-renderer#action-button a[href*=blocker])
+
+! Video Page: Sidebar / Related videos
+
+! hide donation box for fundraiser videos
+www.youtube.com###secondary #donation-shelf
+
+! hide Shorts in video sidebar
+www.youtube.com###columns #secondary ytd-compact-video-renderer:has(a[href^="/shorts/"])
+
+! hide that weird channel card which sometimes appears somewhere in video sidebar
+www.youtube.com###columns #secondary ytd-channel-renderer
+
+! hide garbage videos (less than 80% like ratio) in video sidebar
+! (used in conjunction with with https://github.com/elliotwaite/thumbnail-rating-bar-for-youtube)
+! www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(.ytrb-percentage:has-text(/^(?:[0-9]|[1-7][0-9])(\.[0-9]{1,2})?%$/))
+
+! hide "Members first" videos in video sidebar
+www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(.badge-shape-wiz--commerce)
+
+! hide old videos (1 year and older) in video sidebar
+! www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(yt-content-metadata-view-model span:has-text(/^\d+ years? ago$/))
+
+! hide super short videos (shorter than 1 minute) in video sidebar
+! www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(yt-thumbnail-overlay-badge-view-model:has-text(/^0:/))
+
+! hide super long videos (1 hour and longer) in video sidebar
+! www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(yt-thumbnail-overlay-badge-view-model:has-text(/^\d+:\d\d:/))
+
+! hide live streams in video sidebar
+www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(.badge-shape-wiz--thumbnail-live)
+
+! hide videos I already watched in full (>=70%) in video sidebar
+www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment:matches-attr(style="/width: ([789][0-9]|100)%/"))
+
+! hide playlists in video sidebar
+www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(yt-content-metadata-view-model:has-text(/^Playlist/))
+
+! hide videos with less than 2000 views in video sidebar
+www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(yt-content-metadata-view-model span:has-text(/^(\d{1,3} |No |1(\.\d)?K )views?$/))
+
+! remove badges like "Fundraiser" from videos in video sidebar
+! (using :remove() here because of clashes with thumbnail-rating-bar)
+www.youtube.com##ytd-watch-flexy yt-lockup-view-model yt-content-metadata-view-model > div:nth-child(3):remove()
+
 ! ==================================================
-! ANIMATIONS, REACTIONS AND LIVE COUNTERS
+! VIDEO ACTION BUTTONS
 ! ==================================================
-youtube.com##yt-smartimation > :not(.smartimation__content,.ytSmartImationsContent)
-youtube.com##yt-animated-action > :not(.animated-action__content-with-background,.ytAnimatedActionContentWithBackground)
-youtube.com##:is(.smartimation__content,.ytSmartImationsContent,.animated-action__content-with-background,.ytAnimatedActionContentWithBackground) > :has(> lottie-component)
-youtube.com##:is(yt-reaction-control-panel-view-model,yt-reaction-control-panel-overlay-view-model)
-||youtube.com/youtubei/v1/updated_metadata^
-!
-! ==================================================
-! VIDEO ACTION BUTTONS AND MENUS
-! ==================================================
+
 youtube.com###below ytd-download-button-renderer
-youtube.com##ytd-menu-popup-renderer ytd-menu-service-item-download-renderer
-youtube.com###below yt-button-view-model:has(button:is([aria-label="Thanks"],[aria-label="Спасибо"]))
-youtube.com###below yt-button-view-model:has(button:is([aria-label="Clip"],[aria-label="Клип"]))
-youtube.com##ytd-menu-popup-renderer ytd-menu-service-item-renderer:has(yt-formatted-string:has-text(/^(Thanks|Clip|Спасибо|Клип)$/i))
-youtube.com##ytd-video-owner-renderer > :is(#sponsor-button,#purchase-button)
+
+youtube.com###below yt-button-view-model:has(button[aria-label="Thanks"])
+
+youtube.com###below yt-button-view-model:has(button[aria-label="Clip"])
+
+youtube.com##ytd-video-owner-renderer > #sponsor-button
+
 youtube.com###below ytd-merch-shelf-renderer
-!
-! ==================================================
-! DESCRIPTION, NOTICES AND CHAT REPLAYS
-! ==================================================
-youtube.com###below > #clarify-box
-youtube.com###below #middle-row:has(ytd-info-panel-content-renderer)
-youtube.com##ytd-structured-description-content-renderer #merch-shelf
-youtube.com##ytd-structured-description-content-renderer ytd-horizontal-card-list-renderer[modern-chapters]
-youtube.com##ytd-structured-description-content-renderer ytd-horizontal-card-list-renderer[has-video-attribute-view-models]
-youtube.com###below #teaser-carousel
-youtube.com##ytd-metadata-row-container-renderer > #always-shown > ytd-metadata-row-renderer:has(a:is([href*="community_guidelines"],[href*="age_restrictions"],[href*="answer/146397"]))
-youtube.com##tp-yt-paper-toast#toast:has(yt-button-renderer#action-button a[href*="blocker"])
-! Only remove identified fundraising badges, not arbitrary metadata rows.
-youtube.com##:is(ytd-rich-item-renderer,yt-lockup-view-model) :is(.badge-shape-wiz__text,.yt-badge-shape__text):has-text(/^(Fundraiser|Сбор средств)$/i)
-youtube.com###below ytd-badge-supported-renderer:has-text(/^(Fundraiser|Сбор средств)$/i)
-!
+
+
 ! ==================================================
 ! CHANNEL PAGE CLEANUP
 ! ==================================================
+
 youtube.com##[page-subtype="channels"] #page-header-banner
+
 youtube.com##[page-subtype="channels"] yt-attribution-view-model
+
 youtube.com##[page-subtype="channels"] ytd-item-section-renderer:has(ytd-recognition-shelf-renderer)
-youtube.com##[page-subtype="channels"] ytd-item-section-renderer:has(h2:has-text(/^\s*(For You|Для вас)\s*$/i))
-youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model :is(.yt-flexible-actions-view-model-wiz__action,.ytFlexibleActionsViewModelAction):has(button-view-model:has-text(/^(Join|Спонсировать)$/i))
-youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model :is(.yt-flexible-actions-view-model-wiz__action,.ytFlexibleActionsViewModelAction):has(yt-subscribe-plus-button-view-model)
-youtube.com##[page-subtype="channels"] yt-tab-group-shape yt-tab-shape:is([tab-title="Live"],[tab-title="Posts"],[tab-title="Store"],[tab-title="Трансляции"],[tab-title="Записи"],[tab-title="Публикации"],[tab-title="Магазин"])
-youtube.com##[page-subtype="channels"] yt-tab-group-shape .yt-tab-group-shape-wiz__slider
-youtube.com##[page-subtype="channels"] yt-tab-group-shape .yt-tab-shape-wiz__tab-bar--tab-bar-selected:style(height: 2px !important; background-color: var(--yt-spec-text-primary) !important;)
-!
-! Restore width of compact subscription control if it loses its text.
-youtube.com##[page-subtype="channels"] yt-flexible-actions-view-model yt-subscribe-button-view-model:style(width: auto !important;)
-youtube.com##ytd-subscribe-button-renderer[subscribe-button-invisible][style^="width"], ytd-subscribe-button-renderer[subscribe-button-invisible] yt-subscribe-button-view-model[style^="width"]:style(width: auto !important;)
-youtube.com##:is([page-subtype="channels"] yt-flexible-actions-view-model,ytd-subscribe-button-renderer[subscribe-button-invisible]) button.yt-spec-button-shape-next--icon-leading-trailing-no-text .yt-spec-button-shape-next__secondary-icon::before:style(display: block; content: "Subscribed"; margin-right: 6px;)
-youtube.com##html[lang^="ru"] :is([page-subtype="channels"] yt-flexible-actions-view-model,ytd-subscribe-button-renderer[subscribe-button-invisible]) button.yt-spec-button-shape-next--icon-leading-trailing-no-text .yt-spec-button-shape-next__secondary-icon::before:style(content: "Вы подписаны";)
-youtube.com##:is([page-subtype="channels"] yt-flexible-actions-view-model,ytd-subscribe-button-renderer[subscribe-button-invisible]) button.yt-spec-button-shape-next--icon-leading-trailing-no-text .yt-spec-button-shape-next__secondary-icon:style(display: flex; align-items: center; width: inherit;)
-!
+
+
 ! ==================================================
-! INTENTIONALLY RETAINED
+! COMMENTS - KEEP ENABLED
 ! ==================================================
-! Comments, usernames, avatars, likes, subscriptions, history, normal related videos.
-! Videos already watched >=70%, old videos, low-view videos, low-rated videos,
-! ordinary videos under one minute and ordinary videos over one hour.
-! No filters targeting those six conditions.
+
+! youtube.com###comments
+! youtube.com###author-thumbnail
+! youtube.com###header-author
+! youtube.com###vote-count-middle
+youtube.com###creator-heart-button
+
+
+! ==================================================
+! WATCHED VIDEOS - KEEP ENABLED
+! ==================================================
+
+! Do not hide previously watched videos.
+! Videos with 70-100% playback progress remain visible.
+
+
+! ==================================================
+! OPTIONAL CONTENT FILTERS
+! ==================================================
+
+! Hide livestreams on homepage
+youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(.badge-shape-wiz--thumbnail-live)
+
+! Hide livestreams in related videos
+! youtube.com###related yt-lockup-view-model:has(.badge-shape-wiz--thumbnail-live)
+
+! Hide members-only videos
+youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(.badge-style-type-members-only)
+
+! Hide upcoming videos
+youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has([overlay-style="UPCOMING"])
